@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2025b"><title>Untitled</title><style type="text/css">.rtcContent { padding: 30px; } .CodeBlock { background-color: #F5F5F5; margin: 10px 15px 10px 0; display: inline-block; min-width: 100%; }
+.S0 { border-left: 1px solid rgb(217, 217, 217); border-right: 1px solid rgb(217, 217, 217); border-top: 1px solid rgb(217, 217, 217); border-bottom: 0px none rgb(33, 33, 33); border-radius: 4px 4px 0px 0px; padding: 6px 45px 0px 13px; line-height: 18px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S1 { border-left: 1px solid rgb(217, 217, 217); border-right: 1px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 0px none rgb(33, 33, 33); border-radius: 0px 0px 0px 0px; padding: 0px 45px 0px 13px; line-height: 18px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }
+.S2 { border-left: 1px solid rgb(217, 217, 217); border-right: 1px solid rgb(217, 217, 217); border-top: 0px none rgb(33, 33, 33); border-bottom: 1px solid rgb(217, 217, 217); border-radius: 0px 0px 4px 4px; padding: 0px 45px 4px 13px; line-height: 18px; min-height: 0px; white-space: nowrap; color: rgb(33, 33, 33); font-family: Menlo, Monaco, Consolas, "Courier New", monospace, Menlo, Monaco, Consolas, "Courier New", monospace; font-size: 14px;  }</style></head><body><div class = rtcContent><div class="CodeBlock"><div class="inlineWrapper"><div  class = 'S0'><span style="white-space: pre"><span style="color: rgb(14, 0, 255);">function </span><span >convoy_RK4</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Parámetros</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    N = 3;              </span><span style="color: rgb(0, 128, 19);">% número de vehículos seguidores</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    k1 = 0.5;           </span><span style="color: rgb(0, 128, 19);">% sensibilidad a diferencia de velocidades</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    k2 = 0.2;           </span><span style="color: rgb(0, 128, 19);">% sensibilidad a distancia</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    d0 = 10;            </span><span style="color: rgb(0, 128, 19);">% distancia de seguridad</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    t0 = 0; tf = 30;    </span><span style="color: rgb(0, 128, 19);">% intervalo de simulación</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    dt = 0.05;          </span><span style="color: rgb(0, 128, 19);">% paso fijo</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Condiciones iniciales: [x0 v0 x1 v1 ... xN vN]</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    x0 = 0; v0 = 10;    </span><span style="color: rgb(0, 128, 19);">% auto líder con velocidad constante</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    d_init = d0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    state = zeros(1, 2*(N+1));</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    state(1) = x0; state(2) = v0;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">for </span><span >i = 1:N</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        state(2*i+1) = x0 - i*d_init; </span><span style="color: rgb(0, 128, 19);">% posición inicial</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        state(2*i+2) = 0;             </span><span style="color: rgb(0, 128, 19);">% velocidad inicial</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Vectores de tiempo y solución</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    steps = floor((tf-t0)/dt)+1;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    T = linspace(t0, tf, steps);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    Y = zeros(steps, length(state));</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    Y(1,:) = state;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Integración RK4</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">for </span><span >k = 1:steps-1</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        y = Y(k,:)';</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        t = T(k);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        k1v = rhs(t, y, N, k1, k2, d0);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        k2v = rhs(t+dt/2, y+dt/2*k1v, N, k1, k2, d0);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        k3v = rhs(t+dt/2, y+dt/2*k2v, N, k1, k2, d0);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        k4v = rhs(t+dt,   y+dt*k3v,   N, k1, k2, d0);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        Y(k+1,:) = (y + dt/6*(k1v+2*k2v+2*k3v+k4v))';</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Graficar velocidades</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    figure; hold </span><span style="color: rgb(167, 9, 245);">on</span><span >;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">for </span><span >idx = 1:(N+1)</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        plot(T, Y(:,2*idx), </span><span style="color: rgb(167, 9, 245);">'LineWidth'</span><span >, 2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    xlabel(</span><span style="color: rgb(167, 9, 245);">'Tiempo (s)'</span><span >); ylabel(</span><span style="color: rgb(167, 9, 245);">'Velocidad (m/s)'</span><span >);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    legend(arrayfun(@(i) sprintf(</span><span style="color: rgb(167, 9, 245);">'Vehículo %d'</span><span >, i), 0:N, </span><span style="color: rgb(167, 9, 245);">'UniformOutput'</span><span >, false));</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    title(</span><span style="color: rgb(167, 9, 245);">'Velocidades con RK4'</span><span >);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    grid </span><span style="color: rgb(167, 9, 245);">on</span><span >;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Graficar posiciones</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    figure; hold </span><span style="color: rgb(167, 9, 245);">on</span><span >;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">for </span><span >idx = 1:(N+1)</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        plot(T, Y(:,2*idx-1), </span><span style="color: rgb(167, 9, 245);">'LineWidth'</span><span >, 2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    xlabel(</span><span style="color: rgb(167, 9, 245);">'Tiempo (s)'</span><span >); ylabel(</span><span style="color: rgb(167, 9, 245);">'Posición (m)'</span><span >);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    legend(arrayfun(@(i) sprintf(</span><span style="color: rgb(167, 9, 245);">'Vehículo %d'</span><span >, i), 0:N, </span><span style="color: rgb(167, 9, 245);">'UniformOutput'</span><span >, false));</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    title(</span><span style="color: rgb(167, 9, 245);">'Posiciones con RK4'</span><span >);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    grid </span><span style="color: rgb(167, 9, 245);">on</span><span >;</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'>&nbsp;</div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span style="color: rgb(14, 0, 255);">function </span><span >dydt = rhs(~,y,N,k1,k2,d0)</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    dydt = zeros(size(y));</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Auto líder</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    v0 = y(2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    dydt(1) = v0;   </span><span style="color: rgb(0, 128, 19);">% dx0/dt</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    dydt(2) = 0;    </span><span style="color: rgb(0, 128, 19);">% dv0/dt (líder constante)</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(0, 128, 19);">% Autos seguidores</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">for </span><span >i = 1:N</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        xi  = y(2*i+1); </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        vi  = y(2*i+2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        xip = y(2*(i-1)+1); </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        vip = y(2*(i-1)+2);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        acc = k1*(vip - vi) + k2*((xip - xi) - d0);</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        </span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        dydt(2*i+1) = vi;    </span><span style="color: rgb(0, 128, 19);">% dx_i/dt</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >        dydt(2*i+2) = acc;   </span><span style="color: rgb(0, 128, 19);">% dv_i/dt</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span >    </span><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S1'><span style="white-space: pre"><span style="color: rgb(14, 0, 255);">end</span></span></div></div><div class="inlineWrapper"><div  class = 'S2'>&nbsp;</div></div></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+function convoy_RK4
+    % Parámetros
+    N = 3;              % número de vehículos seguidores
+    k1 = 0.5;           % sensibilidad a diferencia de velocidades
+    k2 = 0.2;           % sensibilidad a distancia
+    d0 = 10;            % distancia de seguridad
+    t0 = 0; tf = 30;    % intervalo de simulación
+    dt = 0.05;          % paso fijo
+    
+    % Condiciones iniciales: [x0 v0 x1 v1 ... xN vN]
+    x0 = 0; v0 = 10;    % auto líder con velocidad constante
+    d_init = d0;
+    state = zeros(1, 2*(N+1));
+    state(1) = x0; state(2) = v0;
+    for i = 1:N
+        state(2*i+1) = x0 - i*d_init; % posición inicial
+        state(2*i+2) = 0;             % velocidad inicial
+    end
+    
+    % Vectores de tiempo y solución
+    steps = floor((tf-t0)/dt)+1;
+    T = linspace(t0, tf, steps);
+    Y = zeros(steps, length(state));
+    Y(1,:) = state;
+    
+    % Integración RK4
+    for k = 1:steps-1
+        y = Y(k,:)';
+        t = T(k);
+        
+        k1v = rhs(t, y, N, k1, k2, d0);
+        k2v = rhs(t+dt/2, y+dt/2*k1v, N, k1, k2, d0);
+        k3v = rhs(t+dt/2, y+dt/2*k2v, N, k1, k2, d0);
+        k4v = rhs(t+dt,   y+dt*k3v,   N, k1, k2, d0);
+        
+        Y(k+1,:) = (y + dt/6*(k1v+2*k2v+2*k3v+k4v))';
+    end
+    
+    % Graficar velocidades
+    figure; hold on;
+    for idx = 1:(N+1)
+        plot(T, Y(:,2*idx), 'LineWidth', 2);
+    end
+    xlabel('Tiempo (s)'); ylabel('Velocidad (m/s)');
+    legend(arrayfun(@(i) sprintf('Vehículo %d', i), 0:N, 'UniformOutput', false));
+    title('Velocidades con RK4');
+    grid on;
+    
+    % Graficar posiciones
+    figure; hold on;
+    for idx = 1:(N+1)
+        plot(T, Y(:,2*idx-1), 'LineWidth', 2);
+    end
+    xlabel('Tiempo (s)'); ylabel('Posición (m)');
+    legend(arrayfun(@(i) sprintf('Vehículo %d', i), 0:N, 'UniformOutput', false));
+    title('Posiciones con RK4');
+    grid on;
+end
+
+function dydt = rhs(~,y,N,k1,k2,d0)
+    dydt = zeros(size(y));
+    % Auto líder
+    v0 = y(2);
+    dydt(1) = v0;   % dx0/dt
+    dydt(2) = 0;    % dv0/dt (líder constante)
+    
+    % Autos seguidores
+    for i = 1:N
+        xi  = y(2*i+1); 
+        vi  = y(2*i+2);
+        xip = y(2*(i-1)+1); 
+        vip = y(2*(i-1)+2);
+        
+        acc = k1*(vip - vi) + k2*((xip - xi) - d0);
+        
+        dydt(2*i+1) = vi;    % dx_i/dt
+        dydt(2*i+2) = acc;   % dv_i/dt
+    end
+end
+##### SOURCE END #####
+-->
+</div></body></html>
